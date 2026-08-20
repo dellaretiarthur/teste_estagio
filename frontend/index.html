@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendamento de Consultas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1>Agendamento de Consultas</h1>
+      <p class="subtitle">Escolha uma data, veja os horários livres e marque sua consulta.</p>
+    </header>
+
+    <section class="card" aria-labelledby="step1-title">
+      <h2 id="step1-title"><span class="step">1</span> Escolha uma data</h2>
+      <div class="calendar-toolbar">
+        <button id="prev-month-btn" class="calendar-nav-btn" type="button" aria-label="Mês anterior">&lt;</button>
+        <strong id="calendar-month-label" class="calendar-month-label"></strong>
+        <button id="next-month-btn" class="calendar-nav-btn" type="button" aria-label="Próximo mês">&gt;</button>
+      </div>
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>Dom</span>
+        <span>Seg</span>
+        <span>Ter</span>
+        <span>Qua</span>
+        <span>Qui</span>
+        <span>Sex</span>
+        <span>Sáb</span>
+      </div>
+      <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Calendário de datas"></div>
+      <div class="calendar-legend" aria-label="Legenda do calendário">
+        <span><i class="legend-swatch legend-swatch--weekend"></i>Fim de semana</span>
+        <span><i class="legend-swatch legend-swatch--available"></i>Datas disponíveis</span>
+        <span><i class="legend-swatch legend-swatch--blocked"></i>Datas indisponíveis</span>
+      </div>
+      <div class="date-picker">
+        <p id="selected-date-label" class="selected-date-label">Nenhuma data selecionada.</p>
+        <button id="check-btn" type="button" disabled>Marcar horário</button>
+      </div>
+      <p id="date-message" class="message" role="status"></p>
+    </section>
+
+    <section class="card" id="slots-section" hidden aria-labelledby="step2-title">
+      <h2 id="step2-title"><span class="step">2</span> Escolha um horário</h2>
+      <div id="slots-list" class="slots-list"></div>
+    </section>
+
+    <section class="card" id="form-section" hidden aria-labelledby="step3-title">
+      <h2 id="step3-title"><span class="step">3</span> Confirme seus dados</h2>
+      <p id="selected-info" class="selected-info"></p>
+      <form id="appointment-form">
+        <label for="patient-name">Nome do paciente</label>
+        <input type="text" id="patient-name" name="patient-name" required placeholder="Nome completo" />
+        <button type="submit">Confirmar agendamento!</button>
+      </form>
+    </section>
+
+    <section class="card card--success" id="confirmation-section" hidden role="status">
+      <h2>Agendamento confirmado!</h2>
+      <p id="confirmation-message"></p>
+    </section>
+
+    <section class="card">
+      <h2>Agendamentos marcados:</h2>
+      <ul id="appointments-list" class="appointments-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
